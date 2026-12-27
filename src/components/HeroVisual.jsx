@@ -10,12 +10,12 @@ import { useEffect, useRef } from 'react'
 
 function DocumentFigure({ lit = false }) {
   const edge = lit ? '#C6F135' : '#2563EB'
-  const edgeSoft = lit ? 'rgba(198,241,53,0.55)' : 'rgba(37,99,235,0.5)'
-  const page = lit ? '#151A12' : '#10141D'
-  const pageAlt = lit ? '#1A2113' : '#131926'
-  const lineMain = lit ? '#E9F7C8' : '#3A4358'
-  const lineSoft = lit ? 'rgba(198,241,53,0.5)' : '#262E40'
-  const ink = lit ? '#F5F7FA' : '#8B95A9'
+  const edgeSoft = lit ? 'rgba(198,241,53,0.7)' : 'rgba(96,150,250,0.85)'
+  const page = lit ? '#1C2611' : '#1F2B47'
+  const pageAlt = lit ? '#243014' : '#27365A'
+  const lineMain = lit ? '#E9F7C8' : '#8FA3C8'
+  const lineSoft = lit ? 'rgba(198,241,53,0.75)' : '#5B719E'
+  const ink = lit ? '#F5F7FA' : '#D7E1F2'
 
   return (
     <svg viewBox="0 0 820 820" fill="none" xmlns="http://www.w3.org/2000/svg" className="h-full w-full" aria-hidden="true">
@@ -45,7 +45,7 @@ function DocumentFigure({ lit = false }) {
         <text x="316" y="206" fontFamily="Geist Mono, monospace" fontSize="11" letterSpacing="2" fill={lit ? '#D6F75B' : '#7FA6F5'}>WRITING</text>
         {/* title lines */}
         <rect x="286" y="244" width="238" height="26" rx="8" fill={ink} fillOpacity={lit ? 0.95 : 0.55} />
-        <rect x="286" y="284" width="160" height="26" rx="8" fill={lit ? '#C6F135' : '#2C3A55'} />
+        <rect x="286" y="284" width="160" height="26" rx="8" fill={lit ? '#C6F135' : '#3D5A96'} />
         {/* body lines */}
         {[0, 1, 2, 3, 4, 5].map((i) => (
           <rect
@@ -102,7 +102,7 @@ export default function HeroVisual() {
       const revealRect = reveal.getBoundingClientRect()
       const mx = x - (revealRect.left - wrapRect.left)
       const my = y - (revealRect.top - wrapRect.top)
-      const mask = `radial-gradient(circle 300px at ${mx}px ${my}px, rgba(0,0,0,1) 0%, rgba(0,0,0,0.92) 32%, rgba(0,0,0,0.55) 55%, rgba(0,0,0,0.18) 72%, rgba(0,0,0,0) 88%)`
+      const mask = `radial-gradient(circle 380px at ${mx}px ${my}px, rgba(0,0,0,1) 0%, rgba(0,0,0,0.92) 32%, rgba(0,0,0,0.55) 55%, rgba(0,0,0,0.18) 72%, rgba(0,0,0,0) 88%)`
       reveal.style.webkitMaskImage = mask
       reveal.style.maskImage = mask
       if (glowRef.current) {
@@ -112,11 +112,11 @@ export default function HeroVisual() {
 
     const rect = () => wrap.getBoundingClientRect()
     // Resting position: over the document figure
-    setSpot(rect().width * 0.68, rect().height * 0.46)
+    setSpot(rect().width * 0.74, rect().height * 0.46)
 
     if (!fine || reduced) return
 
-    let targetX = rect().width * 0.68
+    let targetX = rect().width * 0.74
     let targetY = rect().height * 0.46
     let currentX = targetX
     let currentY = targetY
@@ -176,31 +176,31 @@ export default function HeroVisual() {
   return (
     <div ref={wrapRef} className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
       {/* ambient cobalt wash */}
-      <div className="absolute -right-40 top-1/2 h-[42rem] w-[42rem] -translate-y-1/2 rounded-full bg-cobalt/15 blur-3xl" />
-      <div className="absolute -left-32 bottom-0 h-96 w-96 rounded-full bg-cobalt/10 blur-3xl" />
+      <div className="absolute -right-40 top-1/2 h-[42rem] w-[42rem] -translate-y-1/2 rounded-full bg-cobalt/25 blur-3xl" />
+      <div className="absolute -left-32 bottom-0 h-96 w-96 rounded-full bg-lime/10 blur-3xl" />
 
       {/* lime glow following the spotlight */}
       <div
         ref={glowRef}
         className="absolute left-0 top-0 h-[600px] w-[600px] rounded-full will-change-transform"
-        style={{ background: 'radial-gradient(circle, rgba(198,241,53,0.15) 0%, rgba(198,241,53,0.05) 42%, transparent 68%)' }}
+        style={{ background: 'radial-gradient(circle, rgba(198,241,53,0.24) 0%, rgba(198,241,53,0.09) 42%, transparent 68%)' }}
       />
 
-      <div ref={figureRef} className="absolute inset-y-0 right-[-58%] flex w-[min(135vw,760px)] items-center opacity-45 will-change-transform sm:right-[-22%] sm:opacity-70 lg:right-[2%] lg:w-[min(88vw,760px)] lg:opacity-90">
+      <div ref={figureRef} className="absolute inset-y-0 right-[-52%] flex w-[min(135vw,840px)] items-center opacity-60 will-change-transform sm:right-[-18%] sm:opacity-85 lg:right-[0%] lg:w-[min(92vw,840px)] lg:opacity-100">
         <div className="relative aspect-square w-full animate-soft-float">
           {/* base layer */}
           <div className="absolute inset-0">
             <DocumentFigure />
           </div>
           {/* reveal layer */}
-          <div ref={revealRef} className="absolute inset-0" style={{ filter: 'drop-shadow(0 0 18px rgba(198,241,53,0.22))' }}>
+          <div ref={revealRef} className="absolute inset-0" style={{ filter: 'drop-shadow(0 0 26px rgba(198,241,53,0.35))' }}>
             <DocumentFigure lit />
           </div>
         </div>
       </div>
 
       {/* readability gradient */}
-      <div className="absolute inset-0 bg-gradient-to-r from-midnight via-midnight/85 to-midnight/30 lg:via-midnight/72 lg:to-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-r from-midnight via-midnight/80 to-midnight/20 lg:via-midnight/45 lg:to-transparent" />
       <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-midnight to-transparent" />
     </div>
   )
