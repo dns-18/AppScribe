@@ -104,10 +104,10 @@ function Home() {
                   : 'AppScribe · A premium writing workspace'}
               </p>
             </div>
-            <h1 className="mt-6 text-[2.9rem] font-bold leading-[1.02] tracking-tight text-ink sm:text-6xl xl:text-7xl">
-              <span className="animate-hero-rise hero-delay-1 block">Your thoughts.</span>
-              <span className="animate-hero-rise hero-delay-2 block text-lime drop-shadow-[0_0_28px_rgba(198,241,53,0.25)]">Your words.</span>
-              <span className="animate-hero-rise hero-delay-3 block font-medium text-ink-secondary">Your space.</span>
+            <h1 className="mt-6 text-[2.9rem] font-bold leading-[1.02] tracking-tight sm:text-6xl xl:text-7xl">
+              <span className="animate-hero-rise hero-delay-1 block text-lime/85">Your thoughts.</span>
+              <span className="animate-hero-rise hero-delay-2 block text-lime drop-shadow-[0_0_32px_rgba(198,241,53,0.4)]">Your words.</span>
+              <span className="animate-hero-rise hero-delay-3 block font-medium text-lime/55">Your space.</span>
             </h1>
             <p className="animate-hero-rise hero-delay-3 mt-6 max-w-xl text-base leading-7 text-ink-secondary sm:text-lg sm:leading-8">
               {authStatus

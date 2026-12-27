@@ -40,7 +40,7 @@ export default function AuthShell({ eyebrow, title, subtitle, children }) {
 
           <div className="panel-elevated mx-auto w-full max-w-md p-7 shadow-panel sm:p-9 lg:mx-0">
             <div className="flex justify-center">
-              <Logo width="150px" />
+              <Logo width="168px" />
             </div>
             <div className="mt-7 text-center">
               <p className="eyebrow">{eyebrow}</p>
