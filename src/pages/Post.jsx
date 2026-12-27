@@ -187,7 +187,6 @@ export default function Post() {
 
         {/* CTA */}
         <div className="panel-blue relative mt-16 overflow-hidden px-6 py-12 text-center sm:px-10">
-          <div className="blueprint-grid pointer-events-none absolute inset-0" aria-hidden="true" />
           <div className="relative">
             <h2 className="mx-auto max-w-xl text-2xl font-bold tracking-tight text-ink sm:text-3xl">
               Have something worth publishing?

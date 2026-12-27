@@ -165,7 +165,7 @@ function Header() {
               </button>
             </div>
           ) : (
-            !collapsed && <p className="mono-label text-center">Midnight Cobalt · v2</p>
+            !collapsed && <p className="mono-label text-center">AppScribe · v2</p>
           )}
         </div>
       </aside>

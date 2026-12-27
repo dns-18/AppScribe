@@ -9,7 +9,6 @@ function NotFound() {
     <div className="w-full pb-20 pt-14">
       <Container>
         <div className="panel relative overflow-hidden px-6 py-16 text-center">
-          <div className="blueprint-grid pointer-events-none absolute inset-0" aria-hidden="true" />
           <div className="relative">
             <OrbitFigure className="mx-auto w-44 animate-soft-float" />
             <p className="eyebrow mt-8">Error 404</p>

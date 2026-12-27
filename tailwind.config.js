@@ -13,7 +13,7 @@ export default {
       colors: {
         midnight: "#090B0F",
         cobalt: { DEFAULT: "#2563EB", soft: "#3B82F6", deep: "#1D4ED8", surface: "#101C35" },
-        lime: { DEFAULT: "#C6F135", ink: "#1A2405" },
+        lime: { DEFAULT: "#C6F135", hover: "#D6F75B", active: "#A9D421", ink: "#090B0F" },
         surface: { DEFAULT: "#12151C", elevated: "#191E28" },
         ink: { DEFAULT: "#F5F7FA", secondary: "#929BAA", muted: "#697386" },
         line: "#292F3B",

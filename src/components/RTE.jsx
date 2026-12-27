@@ -2,7 +2,7 @@ import React from 'react'
 import { Editor } from '@tinymce/tinymce-react'
 import { Controller } from 'react-hook-form'
 
-// Self-hosted TinyMCE (GPL) — Midnight Cobalt dark skin, no Tiny Cloud key.
+// Self-hosted TinyMCE (GPL) — dark editor skin, no Tiny Cloud key.
 import 'tinymce/tinymce'
 import 'tinymce/models/dom/model'
 import 'tinymce/themes/silver'

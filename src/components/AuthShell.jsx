@@ -15,13 +15,12 @@ export default function AuthShell({ eyebrow, title, subtitle, children }) {
       <Container>
         <div className="grid items-center gap-10 lg:grid-cols-2">
           <div className="panel relative hidden overflow-hidden px-10 py-12 lg:block">
-            <div className="blueprint-grid pointer-events-none absolute inset-0" aria-hidden="true" />
             <div className="pointer-events-none absolute -left-20 -top-20 h-64 w-64 rounded-full bg-cobalt/20 blur-3xl" aria-hidden="true" />
             <div className="relative">
               <OrbitFigure className="mx-auto w-full max-w-[300px] animate-soft-float" />
               <h2 className="mt-8 text-3xl font-bold tracking-tight text-ink">
-                Write in the dark.<br />
-                <span className="text-cobalt-soft">Publish in cobalt.</span>
+                Your thoughts. <span className="text-lime">Your words.</span><br />
+                Your space.
               </h2>
               <ul className="mt-7 space-y-3.5">
                 {points.map((point) => {
