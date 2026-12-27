@@ -1,5 +1,5 @@
 
-/* Hand-built Midnight Cobalt figures — Claude/Linear-style editorial
+/* Hand-built AppScribe figures — Claude/Linear-style editorial
    diagrams drawn in SVG. No stock imagery, no fake product screenshots. */
 
 const line = '#292F3B'

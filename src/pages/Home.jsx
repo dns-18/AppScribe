@@ -5,7 +5,8 @@ import { Link } from 'react-router-dom'
 import { useSelector } from 'react-redux'
 import { useScrollReveal } from '../hooks/useScrollReveal'
 import { Skeleton } from '../components/ui/skeleton'
-import { EditorFigure, WorkflowFigure, LibraryFigure } from '../components/Figures'
+import { WorkflowFigure, LibraryFigure } from '../components/Figures'
+import HeroVisual from '../components/HeroVisual'
 import {
   PenLine, LibraryBig, ArrowRight, FileText, CircleCheck,
   FileClock, Type, ShieldCheck, Gauge, Sparkles,
@@ -88,48 +89,58 @@ function Home() {
 
   return (
     <div ref={homeRef} className="w-full pb-20">
-      {/* ---------- Hero / dashboard header ---------- */}
-      <Container className="pt-10 sm:pt-14">
-        <div className="relative overflow-hidden rounded-3xl border border-line bg-surface px-6 py-12 sm:px-10 lg:px-14 lg:py-16">
-          <div className="blueprint-grid pointer-events-none absolute inset-0" aria-hidden="true" />
-          <div className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-cobalt/20 blur-3xl" aria-hidden="true" />
-          <div className="relative grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr]">
-            <div>
-              <div className="flex items-center gap-2.5">
-                <span className="lime-dot" aria-hidden="true" />
-                <p className="eyebrow">{authStatus ? 'Your workspace' : 'AppScribe · Midnight Cobalt'}</p>
-              </div>
-              <h1 className="mt-5 text-4xl font-bold leading-[1.05] tracking-tight text-ink sm:text-5xl xl:text-6xl">
-                {authStatus
-                  ? <>{greeting()}{firstName ? `, ${firstName}` : ''}.<br /><span className="text-cobalt-soft">What will you publish?</span></>
-                  : <>Write in the dark.<br /><span className="text-cobalt-soft">Publish in cobalt.</span></>}
-              </h1>
-              <p className="mt-5 max-w-xl text-base leading-7 text-ink-secondary">
-                {authStatus
-                  ? 'Your documents, drafts and published pieces — one calm desk. Start something new, or pick up exactly where you left off.'
-                  : 'AppScribe is a premium, developer-focused publishing workspace: a distraction-free editor, a tidy document library, and a reading experience that feels like a product.'}
-              </p>
-              <div className="mt-8 flex flex-wrap gap-3">
-                <Button asChild size="lg">
-                  <Link to={authStatus ? '/add-post' : '/signup'}>
-                    <PenLine className="h-4 w-4" />
-                    {authStatus ? 'Create new document' : 'Start writing free'}
-                  </Link>
-                </Button>
-                <Button asChild size="lg" variant="outline">
-                  <Link to="/all-posts">
-                    <LibraryBig className="h-4 w-4" /> Browse the library
-                  </Link>
-                </Button>
-              </div>
-              <p className="mono-label mt-7">React · Appwrite · TinyMCE · Redux</p>
-            </div>
-            <div className="relative hidden md:block">
-              <EditorFigure className="w-full animate-soft-float drop-shadow-[0_30px_60px_rgba(0,0,0,0.5)]" />
-            </div>
-          </div>
+      {/* ---------- Full-screen hero with cursor spotlight ---------- */}
+      <section className="relative flex min-h-[100svh] items-center overflow-hidden lg:min-h-[100dvh]">
+        <div className="animate-hero-scale absolute inset-0">
+          <HeroVisual />
         </div>
+        <Container className="relative z-10 py-20">
+          <div className="max-w-2xl">
+            <div className="animate-hero-rise flex items-center gap-2.5">
+              <span className="lime-dot" aria-hidden="true" />
+              <p className="eyebrow">
+                {authStatus
+                  ? `${greeting()}${firstName ? `, ${firstName}` : ''} — your workspace`
+                  : 'AppScribe · A premium writing workspace'}
+              </p>
+            </div>
+            <h1 className="mt-6 text-[2.9rem] font-bold leading-[1.02] tracking-tight text-ink sm:text-6xl xl:text-7xl">
+              <span className="animate-hero-rise hero-delay-1 block">Your thoughts.</span>
+              <span className="animate-hero-rise hero-delay-2 block text-lime drop-shadow-[0_0_28px_rgba(198,241,53,0.25)]">Your words.</span>
+              <span className="animate-hero-rise hero-delay-3 block font-medium text-ink-secondary">Your space.</span>
+            </h1>
+            <p className="animate-hero-rise hero-delay-3 mt-6 max-w-xl text-base leading-7 text-ink-secondary sm:text-lg sm:leading-8">
+              {authStatus
+                ? 'Your documents, drafts and published pieces — one calm desk. Start something new, or pick up exactly where you left off.'
+                : 'A distraction-free editor, a tidy document library, and a reading experience that feels like a product. Move your cursor — the page lights up where you look.'}
+            </p>
+            <div className="animate-hero-rise hero-delay-4 mt-9 flex flex-wrap gap-3">
+              <Button asChild size="lg" variant="lime" className="px-7">
+                <Link to={authStatus ? '/add-post' : '/signup'}>
+                  <PenLine className="h-4 w-4" />
+                  Start Writing
+                </Link>
+              </Button>
+              <Button
+                size="lg"
+                variant="outline"
+                className="bg-midnight/40 px-7 backdrop-blur"
+                onClick={() => {
+                  const el = document.getElementById('features')
+                  if (!el) return
+                  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+                  el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' })
+                }}
+              >
+                Explore Features <ArrowRight className="h-4 w-4" />
+              </Button>
+            </div>
+            <p className="animate-hero-rise hero-delay-4 mono-label mt-9">React · Appwrite · TinyMCE · Redux</p>
+          </div>
+        </Container>
+      </section>
 
+      <Container className="pt-12">
         {/* ---------- Real stats ---------- */}
         <div className="mt-6 grid grid-cols-2 gap-4 xl:grid-cols-4" data-reveal>
           {stats.map((stat) => {
@@ -204,15 +215,15 @@ function Home() {
       </Container>
 
       {/* ---------- Features ---------- */}
-      <Container className="pt-20">
-        <div className="max-w-2xl" data-reveal>
+      <Container className="scroll-mt-10 pt-20" >
+        <div id="features" className="max-w-2xl scroll-mt-10" data-reveal>
           <p className="eyebrow">Why AppScribe</p>
           <h2 className="mt-3 text-3xl font-bold tracking-tight text-ink sm:text-4xl">
             Built like a developer tool.<br />Finished like a product.
           </h2>
           <p className="mt-4 text-sm leading-7 text-ink-secondary sm:text-base">
-            Every screen follows one design system — Midnight Black surfaces, Electric
-            Cobalt actions, and Acid Lime reserved for the moments that matter.
+            Every screen follows one design system — deep dark surfaces, electric
+            blue actions, and acid lime reserved for the moments that matter.
           </p>
         </div>
         <div className="mt-10 grid gap-5 sm:grid-cols-2">
@@ -263,7 +274,6 @@ function Home() {
       {/* ---------- CTA ---------- */}
       <Container className="pt-16">
         <div className="panel-blue relative overflow-hidden px-6 py-14 text-center sm:px-10" data-reveal>
-          <div className="blueprint-grid pointer-events-none absolute inset-0" aria-hidden="true" />
           <div className="relative">
             <Sparkles className="mx-auto h-6 w-6 text-lime" />
             <h2 className="mx-auto mt-4 max-w-2xl text-3xl font-bold tracking-tight text-ink sm:text-4xl">

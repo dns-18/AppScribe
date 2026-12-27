@@ -2,8 +2,8 @@
 @tailwind components;
 @tailwind utilities;
 
-/* AppScribe — Midnight Cobalt
-   Midnight Black #090B0F · Electric Cobalt #2563EB · Acid Lime #C6F135
+/* AppScribe design system
+   Background #090B0F · Cobalt #2563EB · Acid Lime #C6F135
    75% dark surfaces / 20% cobalt / 5% lime */
 
 :root,
@@ -118,13 +118,6 @@ a { color: inherit; text-decoration: none; }
   box-shadow: 0 0 0 4px rgba(198, 241, 53, 0.14);
 }
 
-.blueprint-grid {
-  background-image:
-    linear-gradient(rgba(146,155,170,0.07) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(146,155,170,0.07) 1px, transparent 1px);
-  background-size: 36px 36px;
-  mask-image: radial-gradient(ellipse 90% 90% at 50% 40%, black 55%, transparent 100%);
-}
 
 /* Article body */
 .browser-css { max-width: none; font-size: 1.0625rem; }
@@ -200,3 +193,19 @@ a { color: inherit; text-decoration: none; }
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Hero entrance — staggered rise, lime word last */
+@keyframes hero-rise {
+  from { opacity: 0; transform: translateY(34px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes hero-scale-in {
+  from { opacity: 0; transform: scale(1.06); }
+  to { opacity: 1; transform: scale(1); }
+}
+.animate-hero-rise { animation: hero-rise 0.75s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.animate-hero-scale { animation: hero-scale-in 1.6s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.hero-delay-1 { animation-delay: 0.06s; }
+.hero-delay-2 { animation-delay: 0.14s; }
+.hero-delay-3 { animation-delay: 0.22s; }
+.hero-delay-4 { animation-delay: 0.3s; }
