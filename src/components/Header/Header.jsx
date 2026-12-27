@@ -63,12 +63,12 @@ function Header() {
           title={collapsed ? item.name : undefined}
           className={`group relative flex w-full items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition-all duration-200 ${
             current
-              ? 'bg-cobalt-surface text-white shadow-[inset_0_0_0_1px_rgba(37,99,235,0.45)]'
+              ? 'bg-cobalt-surface text-white shadow-[inset_0_0_0_1px_rgba(46,99,231,0.4)]'
               : 'text-ink-secondary hover:bg-surface-elevated hover:text-ink'
           } ${collapsed ? 'justify-center px-0' : ''}`}
         >
-          {current && <span className="lime-dot absolute left-0 top-1/2 -translate-x-1/2 -translate-y-1/2" aria-hidden="true" />}
-          <Icon className={`h-[18px] w-[18px] flex-none ${current ? 'text-cobalt-soft' : ''}`} />
+          {current && <span className="absolute left-0 top-1/2 h-5 w-[3px] -translate-y-1/2 rounded-full bg-lime" aria-hidden="true" />}
+          <Icon className={`h-[18px] w-[18px] flex-none ${current ? 'text-lime' : ''}`} />
           {!collapsed && <span className="truncate">{item.name}</span>}
         </button>
       </li>
@@ -129,13 +129,12 @@ function Header() {
         {!authStatus && !collapsed && (
           <div className="panel-blue mx-4 mt-8 p-4">
             <div className="flex items-center gap-2">
-              <span className="lime-dot" aria-hidden="true" />
-              <p className="mono-label !text-[#9DBEFF]">Start writing</p>
+              <p className="mono-label !text-lime">Start writing</p>
             </div>
             <p className="mt-2.5 text-sm leading-6 text-ink-secondary">
               Draft, review and publish from one calm, developer-grade desk.
             </p>
-            <Button size="sm" className="mt-3.5 w-full" onClick={() => navigate('/signup')}>
+            <Button size="sm" variant="lime" className="mt-3.5 w-full" onClick={() => navigate('/signup')}>
               Create free account
             </Button>
           </div>

@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 import { Container } from '../components'
 import { Button } from '../components/ui/button'
 import { LibraryBig, LayoutDashboard, PenLine } from 'lucide-react'
-import { OrbitFigure } from '../components/Figures'
+import Logo from '../components/Logo'
 
 function NotFound() {
   return (
@@ -10,7 +10,7 @@ function NotFound() {
       <Container>
         <div className="panel relative overflow-hidden px-6 py-16 text-center">
           <div className="relative">
-            <OrbitFigure className="mx-auto w-44 animate-soft-float" />
+            <Logo markOnly width="72px" className="mx-auto animate-soft-float" />
             <p className="eyebrow mt-8">Error 404</p>
             <h1 className="mt-3 text-5xl font-bold tracking-tight text-ink sm:text-6xl">This page drifted off.</h1>
             <p className="mx-auto mt-4 max-w-md text-sm leading-6 text-ink-secondary">

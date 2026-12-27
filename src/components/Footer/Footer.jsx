@@ -13,7 +13,6 @@ function Footer() {
               intent, publish with confidence.
             </p>
             <div className="mt-5 flex items-center gap-2.5">
-              <span className="lime-dot" aria-hidden="true" />
               <span className="mono-label">Designed for focused writing</span>
             </div>
           </div>

@@ -158,7 +158,6 @@ export default function Post() {
         <article className="panel mx-auto mt-8 max-w-3xl px-6 py-9 sm:px-10 sm:py-11">
           <div className="browser-css">{parse(post.content || '')}</div>
           <div className="mt-10 flex items-center gap-3 border-t border-line pt-6">
-            <span className="lime-dot" aria-hidden="true" />
             <p className="font-mono text-xs uppercase tracking-[0.14em] text-ink-muted">
               Published with AppScribe
             </p>
