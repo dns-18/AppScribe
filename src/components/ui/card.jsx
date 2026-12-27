@@ -6,7 +6,7 @@ const Card = React.forwardRef(({ className, ...props }, ref) => (
   <div
     ref={ref}
     className={cn(
-      "rounded-[2rem] border border-slate-200 bg-white/90 text-slate-950 shadow-[0_20px_60px_rgba(15,23,42,0.08)] backdrop-blur-xl dark:border-slate-800 dark:bg-slate-900/90 dark:text-slate-50 dark:shadow-[0_20px_60px_rgba(0,0,0,0.28)]",
+      "rounded-2xl border border-line bg-surface text-ink shadow-panel",
       className
     )}
     {...props}
@@ -25,7 +25,7 @@ const CardTitle = React.forwardRef(({ className, ...props }, ref) => (
 CardTitle.displayName = "CardTitle";
 
 const CardDescription = React.forwardRef(({ className, ...props }, ref) => (
-  <p ref={ref} className={cn("text-sm text-slate-500 dark:text-slate-400", className)} {...props} />
+  <p ref={ref} className={cn("text-sm leading-6 text-ink-secondary", className)} {...props} />
 ));
 CardDescription.displayName = "CardDescription";
 

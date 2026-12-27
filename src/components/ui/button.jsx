@@ -5,21 +5,22 @@ import { cva } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 dark:focus-visible:ring-slate-200",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl text-sm font-medium transition-all duration-200 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt focus-visible:ring-offset-2 focus-visible:ring-offset-midnight disabled:pointer-events-none disabled:opacity-50",
   {
     variants: {
       variant: {
-        default: "bg-slate-900 text-white shadow-sm hover:bg-slate-800 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-slate-200",
+        default: "bg-gradient-to-b from-cobalt-soft to-cobalt text-white shadow-cobalt hover:brightness-110",
+        lime: "bg-lime text-lime-ink font-semibold shadow-[0_10px_36px_rgba(198,241,53,0.22)] hover:brightness-105",
         destructive: "bg-rose-600 text-white shadow-sm hover:bg-rose-700",
-        outline: "border border-slate-200 bg-white text-slate-900 shadow-sm hover:bg-slate-50 hover:text-slate-950 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800",
-        secondary: "bg-slate-100 text-slate-900 shadow-sm hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700",
-        ghost: "text-slate-700 hover:bg-slate-100 hover:text-slate-950 dark:text-slate-200 dark:hover:bg-slate-800 dark:hover:text-slate-50",
-        link: "text-slate-900 underline-offset-4 hover:underline dark:text-slate-100",
+        outline: "border border-line bg-surface text-ink hover:border-cobalt/60 hover:bg-cobalt-surface hover:text-white",
+        secondary: "border border-line bg-surface-elevated text-ink hover:border-cobalt/50 hover:bg-cobalt-surface",
+        ghost: "text-ink-secondary hover:bg-surface-elevated hover:text-ink",
+        link: "text-cobalt-soft underline-offset-4 hover:underline",
       },
       size: {
         default: "h-11 px-5 py-3",
-        sm: "h-9 rounded-full px-4",
-        lg: "h-12 rounded-full px-6",
+        sm: "h-9 rounded-lg px-4",
+        lg: "h-12 rounded-xl px-6 text-[15px]",
         icon: "h-11 w-11",
       },
     },

@@ -10,10 +10,17 @@ export function useScrollReveal(scopeRef, deps = []) {
       const items = scopeRef.current.querySelectorAll('[data-reveal]')
       if (!items.length) return
 
-      gsap.set(items, { opacity: 0, y: 28, scale: 0.985 })
+      // Only hide elements that start below the fold — anything already
+      // in view stays visible even if ScrollTrigger never fires.
+      const belowFold = Array.from(items).filter(
+        (el) => el.getBoundingClientRect().top > window.innerHeight * 0.92
+      )
+      if (!belowFold.length) return
 
-      ScrollTrigger.batch(items, {
-        start: 'top 88%',
+      gsap.set(belowFold, { opacity: 0, y: 28, scale: 0.985 })
+
+      ScrollTrigger.batch(belowFold, {
+        start: 'top 92%',
         once: true,
         onEnter: (batch) =>
           gsap.to(batch, {
@@ -26,6 +33,12 @@ export function useScrollReveal(scopeRef, deps = []) {
             overwrite: true,
           }),
       })
+
+      // Safety net: never leave content hidden.
+      const safety = setTimeout(() => {
+        gsap.to(belowFold, { opacity: 1, y: 0, scale: 1, duration: 0.4, overwrite: 'auto' })
+      }, 4000)
+      return () => clearTimeout(safety)
     }, scopeRef)
 
     return () => ctx.revert()
