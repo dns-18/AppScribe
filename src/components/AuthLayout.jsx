@@ -31,8 +31,8 @@ export default function Protected({children, authentication = true}) {
 
     return loader ? (
         <div className="flex min-h-[60vh] items-center justify-center px-4">
-            <div className="glass-panel rounded-2xl px-6 py-4 text-sm font-medium text-slate-600">
-                Loading...
+            <div className="panel rounded-2xl px-6 py-4 font-mono text-sm text-ink-secondary">
+                Checking your session…
             </div>
         </div>
     ) : <>{children}</>

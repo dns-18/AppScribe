@@ -13,7 +13,7 @@ const Input = React.forwardRef( function Input({
     return (
         <div className='w-full'>
             {label && <Label
-            className='mb-2 inline-block pl-1 text-sm font-medium text-slate-700'
+            className='mb-2 inline-block pl-1 text-sm font-medium text-ink'
             htmlFor={id}>
                 {label}
             </Label>

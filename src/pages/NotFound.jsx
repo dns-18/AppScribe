@@ -1,43 +1,34 @@
-import React from 'react'
 import { Link } from 'react-router-dom'
 import { Container } from '../components'
 import { Button } from '../components/ui/button'
-import { BookOpen, Home } from 'lucide-react'
-import emptyPosts from '../assets/empty-posts.svg'
+import { LibraryBig, LayoutDashboard, PenLine } from 'lucide-react'
+import { OrbitFigure } from '../components/Figures'
 
 function NotFound() {
   return (
-    <div className="w-full py-16">
+    <div className="w-full pb-20 pt-14">
       <Container>
-        <div className="animate-fade-up text-center">
-          <img
-            src={emptyPosts}
-            alt=""
-            aria-hidden="true"
-            className="mx-auto w-44 animate-soft-float"
-          />
-          <h1 className="mt-8 text-6xl font-bold tracking-tight text-slate-900 dark:text-slate-50">
-            404
-          </h1>
-          <h2 className="mt-3 text-2xl font-semibold text-slate-900 dark:text-slate-50">
-            This page wandered off.
-          </h2>
-          <p className="mx-auto mt-3 max-w-md text-sm leading-6 text-slate-500 dark:text-slate-400">
-            The page you&apos;re looking for doesn&apos;t exist or may have been moved.
-          </p>
-          <div className="mt-8 flex justify-center gap-3">
-            <Button asChild>
-              <Link to="/">
-                <Home className="h-4 w-4" />
-                Back home
-              </Link>
-            </Button>
-            <Button asChild variant="outline">
-              <Link to="/all-posts">
-                <BookOpen className="h-4 w-4" />
-                Browse posts
-              </Link>
-            </Button>
+        <div className="panel relative overflow-hidden px-6 py-16 text-center">
+          <div className="blueprint-grid pointer-events-none absolute inset-0" aria-hidden="true" />
+          <div className="relative">
+            <OrbitFigure className="mx-auto w-44 animate-soft-float" />
+            <p className="eyebrow mt-8">Error 404</p>
+            <h1 className="mt-3 text-5xl font-bold tracking-tight text-ink sm:text-6xl">This page drifted off.</h1>
+            <p className="mx-auto mt-4 max-w-md text-sm leading-6 text-ink-secondary">
+              The document or page you are looking for does not exist, or it may have
+              been moved back into drafts.
+            </p>
+            <div className="mt-8 flex flex-wrap justify-center gap-3">
+              <Button asChild size="lg">
+                <Link to="/"><LayoutDashboard className="h-4 w-4" /> Back to dashboard</Link>
+              </Button>
+              <Button asChild size="lg" variant="outline">
+                <Link to="/all-posts"><LibraryBig className="h-4 w-4" /> Browse library</Link>
+              </Button>
+              <Button asChild size="lg" variant="ghost">
+                <Link to="/add-post"><PenLine className="h-4 w-4" /> Write instead</Link>
+              </Button>
+            </div>
           </div>
         </div>
       </Container>

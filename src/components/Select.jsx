@@ -10,13 +10,13 @@ function Select({
     const id = useId()
   return (
     <div className='w-full'>
-        {label && <label htmlFor={id} className='mb-2 inline-block pl-1 text-sm font-medium text-slate-700'>{label}</label>}
+        {label && <label htmlFor={id} className='mb-2 inline-block pl-1 text-sm font-medium text-ink'>{label}</label>}
         <select
         {...props}
         id={id}
         ref={ref}
         className={cn(
-          'flex h-11 w-full rounded-full border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50',
+          'flex h-11 w-full rounded-xl border border-line bg-[#0D1017] px-4 py-3 text-sm text-ink transition-colors hover:border-cobalt/50 focus-visible:outline-none focus-visible:border-cobalt focus-visible:ring-2 focus-visible:ring-cobalt/30 disabled:cursor-not-allowed disabled:opacity-50',
           className
         )}
         >
