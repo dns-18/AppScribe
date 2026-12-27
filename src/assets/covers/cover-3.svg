@@ -6,7 +6,7 @@
   <circle cx="400" cy="290" r="132" stroke="#2563EB" stroke-opacity="0.55" stroke-width="2"/>
   <circle cx="400" cy="290" r="76" fill="#101C35" stroke="#2563EB" stroke-opacity="0.7" stroke-width="2"/>
   <path d="M362 336L400 238L438 336H416L400 292L384 336H362Z" fill="#F5F7FA"/>
-  <circle cx="532" cy="290" r="10" fill="#3B82F6"/>
+  <circle cx="532" cy="290" r="10" fill="#2563EB"/>
   <circle cx="400" cy="100" r="8" fill="#C6F135"/>
   <circle cx="266" cy="398" r="6" fill="#697386"/>
 </svg>

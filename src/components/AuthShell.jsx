@@ -24,11 +24,11 @@ export function AuthLogo({ width = '190px' }) {
       {/* pen nib */}
       <path
         d="M32 12 L46 40 C46 47 40 52 32 52 C24 52 18 47 18 40 Z"
-        fill="#07090E"
+        fill="#090B0F"
       />
       <path d="M32 22 L32 42" stroke="#C6F135" strokeWidth="3" strokeLinecap="round" />
-      <circle cx="32" cy="45" r="3" fill="#2E63E7" />
-      <text x="76" y="41" fontFamily="Geist, Inter, sans-serif" fontSize="27" fontWeight="700" letterSpacing="-0.5" fill="#F2F5FA">
+      <circle cx="32" cy="45" r="3" fill="#2563EB" />
+      <text x="76" y="41" fontFamily="Geist, Inter, sans-serif" fontSize="27" fontWeight="700" letterSpacing="-0.5" fill="#F5F7FA">
         App<tspan fontWeight="600" fill="#C6F135">Scribe</tspan>
       </text>
     </svg>

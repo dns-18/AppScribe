@@ -70,7 +70,7 @@ function Footer() {
         <div className="mt-10 flex flex-col items-start justify-between gap-3 border-t border-line pt-6 sm:flex-row sm:items-center">
           <p className="text-xs text-ink-muted">© 2026 AppScribe. All rights reserved.</p>
           <p className="font-mono text-xs text-ink-muted">
-            React · Appwrite · TinyMCE · <span className="text-cobalt-soft">#2563EB</span> · <span className="text-lime">#C6F135</span>
+            React · Appwrite · TinyMCE · <span className="text-silver">#2563EB</span> · <span className="text-lime">#C6F135</span>
           </p>
         </div>
       </div>

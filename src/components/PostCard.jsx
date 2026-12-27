@@ -94,15 +94,15 @@ function PostCard({ $id, title, featuredImage, FeaturedImage, $createdAt, $updat
         <div className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-1.5 pt-5 font-mono text-[11px] uppercase tracking-[0.08em] text-ink-muted">
           {formattedDate && (
             <span className="inline-flex items-center gap-1.5">
-              <CalendarDays className="h-3.5 w-3.5 text-cobalt-soft" /> {formattedDate}
+              <CalendarDays className="h-3.5 w-3.5 text-silver" /> {formattedDate}
             </span>
           )}
           {readTime && (
             <span className="inline-flex items-center gap-1.5">
-              <Clock className="h-3.5 w-3.5 text-cobalt-soft" /> {readTime}
+              <Clock className="h-3.5 w-3.5 text-silver" /> {readTime}
             </span>
           )}
-          <span className="ml-auto inline-flex items-center gap-1 text-cobalt-soft opacity-0 transition-opacity duration-200 group-hover:opacity-100">
+          <span className="ml-auto inline-flex items-center gap-1 text-silver opacity-0 transition-opacity duration-200 group-hover:opacity-100">
             Read <ArrowUpRight className="h-3.5 w-3.5" />
           </span>
         </div>

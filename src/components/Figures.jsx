@@ -4,7 +4,7 @@
 
 const line = '#292F3B'
 const cobalt = '#2563EB'
-const cobaltSoft = '#3B82F6'
+const cobaltSoft = '#2563EB'
 const lime = '#C6F135'
 const ink = '#F5F7FA'
 const muted = '#697386'
@@ -16,11 +16,11 @@ export function EditorFigure({ className = '' }) {
       <rect x="30" y="26" width="500" height="348" rx="18" fill="#12151C" stroke={line} />
       <line x1="30" y1="74" x2="530" y2="74" stroke={line} />
       <circle cx="58" cy="50" r="5" fill={cobalt} />
-      <circle cx="78" cy="50" r="5" fill="#232936" />
-      <circle cx="98" cy="50" r="5" fill="#232936" />
+      <circle cx="78" cy="50" r="5" fill="#292F3B" />
+      <circle cx="98" cy="50" r="5" fill="#292F3B" />
       <rect x="392" y="40" width="112" height="20" rx="10" fill="#101C35" stroke={cobalt} strokeOpacity="0.45" />
       <circle cx="408" cy="50" r="3.5" fill={lime} />
-      <text x="420" y="54" fontFamily="Geist Mono, monospace" fontSize="10" letterSpacing="1.5" fill="#9DBEFF">PUBLISHED</text>
+      <text x="420" y="54" fontFamily="Geist Mono, monospace" fontSize="10" letterSpacing="1.5" fill="#D5D9DE">PUBLISHED</text>
 
       {/* toolbar */}
       <rect x="58" y="92" width="444" height="34" rx="10" fill="#191E28" stroke={line} />
@@ -40,7 +40,7 @@ export function EditorFigure({ className = '' }) {
       <rect x="58" y="152" width="300" height="22" rx="6" fill={ink} fillOpacity="0.92" />
       <rect x="58" y="186" width="190" height="22" rx="6" fill={ink} fillOpacity="0.55" />
       {[0, 1, 2, 3].map((i) => (
-        <rect key={i} x="58" y={236 + i * 26} width={[444, 408, 432, 250][i]} height="11" rx="5.5" fill="#2A3140" />
+        <rect key={i} x="58" y={236 + i * 26} width={[444, 408, 432, 250][i]} height="11" rx="5.5" fill="#292F3B" />
       ))}
       <rect x="322" y="314" width="3" height="18" rx="1.5" fill={cobaltSoft} className="animate-caret" />
       <rect x="58" y="340" width="86" height="10" rx="5" fill={cobalt} fillOpacity="0.5" />
@@ -86,7 +86,7 @@ export function LibraryFigure({ className = '' }) {
         <g key={i}>
           <rect x="88" y={r.y} width="384" height="56" rx="12" fill={i === 0 ? '#101C35' : '#191E28'} stroke={i === 0 ? cobalt : line} strokeOpacity={i === 0 ? 0.55 : 1} />
           <rect x="108" y={r.y + 14} width={r.w} height="12" rx="6" fill={ink} fillOpacity={i === 0 ? 0.9 : 0.45} />
-          <rect x="108" y={r.y + 34} width={r.w * 0.55} height="9" rx="4.5" fill="#2A3140" />
+          <rect x="108" y={r.y + 34} width={r.w * 0.55} height="9" rx="4.5" fill="#292F3B" />
           <circle cx="398" cy={r.y + 28} r="3.5" fill={r.chipColor} />
           <text x="410" y={r.y + 32} fontFamily="Geist Mono, monospace" fontSize="9" letterSpacing="1.2" fill={r.chipColor}>{r.chip}</text>
         </g>
