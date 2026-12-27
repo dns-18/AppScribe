@@ -7,6 +7,7 @@ import { useScrollReveal } from '../hooks/useScrollReveal'
 import { Skeleton } from '../components/ui/skeleton'
 import { WorkflowFigure, LibraryFigure } from '../components/Figures'
 import HeroVisual from '../components/HeroVisual'
+import { getLenis } from '../lib/lenis'
 import {
   PenLine, LibraryBig, ArrowRight, FileText, CircleCheck,
   FileClock, Type, ShieldCheck, Gauge, Sparkles,
@@ -97,12 +98,12 @@ function Home() {
         <HeroVisual />
 
         {/* Center pill nav */}
-        <div className="absolute left-1/2 top-5 z-[60] hidden -translate-x-1/2 items-center gap-1 rounded-full border border-white/30 bg-white/20 px-2 py-2 backdrop-blur-md md:flex">
+        <div className="absolute left-1/2 top-5 z-[100] hidden -translate-x-1/2 pointer-events-auto items-center gap-1 rounded-full border border-white/30 bg-white/20 px-2 py-2 backdrop-blur-md md:flex">
           <Link to="/" className="rounded-full px-4 py-1.5 text-sm font-medium text-white">Dashboard</Link>
           <Link to="/all-posts" className="rounded-full px-4 py-1.5 text-sm font-medium text-white/80 transition-colors hover:bg-white/20 hover:text-white">Library</Link>
           <button
             type="button"
-            onClick={() => document.getElementById('features')?.scrollIntoView({ behavior: 'smooth' })}
+            onClick={() => { const el = document.getElementById('features'); if (!el) return; const lenis = getLenis(); if (lenis) lenis.scrollTo(el, { offset: -24, duration: 1.4 }); else el.scrollIntoView({ behavior: 'smooth' }) }}
             className="rounded-full px-4 py-1.5 text-sm font-medium text-white/80 transition-colors hover:bg-white/20 hover:text-white"
           >
             Features
@@ -114,7 +115,7 @@ function Home() {
         {!authStatus && (
           <Link
             to="/signup"
-            className="absolute right-5 top-5 z-[60] hidden rounded-full bg-white px-6 py-2.5 text-sm font-semibold text-gray-900 transition-colors hover:bg-gray-100 md:block"
+            className="absolute right-5 top-5 z-[100] hidden rounded-full bg-white pointer-events-auto px-6 py-2.5 text-sm font-semibold text-gray-900 transition-colors hover:bg-gray-100 md:block"
           >
             Sign Up
           </Link>
