@@ -89,55 +89,84 @@ function Home() {
 
   return (
     <div ref={homeRef} className="w-full pb-20">
-      {/* ---------- Full-screen hero with cursor spotlight ---------- */}
-      <section className="relative flex min-h-[100svh] items-center overflow-hidden lg:min-h-[100dvh]">
-        <div className="animate-hero-scale absolute inset-0">
-          <HeroVisual />
+      {/* ---------- Lithos-style full-screen hero, AppScribe words, acid lime ---------- */}
+      <section
+        className="font-inter relative w-full overflow-hidden bg-black tracking-[-0.02em]"
+        style={{ height: '100dvh' }}
+      >
+        <HeroVisual />
+
+        {/* Center pill nav */}
+        <div className="absolute left-1/2 top-5 z-[60] hidden -translate-x-1/2 items-center gap-1 rounded-full border border-white/30 bg-white/20 px-2 py-2 backdrop-blur-md md:flex">
+          <Link to="/" className="rounded-full px-4 py-1.5 text-sm font-medium text-white">Dashboard</Link>
+          <Link to="/all-posts" className="rounded-full px-4 py-1.5 text-sm font-medium text-white/80 transition-colors hover:bg-white/20 hover:text-white">Library</Link>
+          <button
+            type="button"
+            onClick={() => document.getElementById('features')?.scrollIntoView({ behavior: 'smooth' })}
+            className="rounded-full px-4 py-1.5 text-sm font-medium text-white/80 transition-colors hover:bg-white/20 hover:text-white"
+          >
+            Features
+          </button>
+          <Link to={authStatus ? '/add-post' : '/login'} className="rounded-full px-4 py-1.5 text-sm font-medium text-white/80 transition-colors hover:bg-white/20 hover:text-white">
+            {authStatus ? 'Write' : 'Sign In'}
+          </Link>
         </div>
-        <Container className="relative z-10 py-20">
-          <div className="max-w-2xl">
-            <div className="animate-hero-rise flex items-center gap-2.5">
-              <span className="lime-dot" aria-hidden="true" />
-              <p className="eyebrow">
-                {authStatus
-                  ? `${greeting()}${firstName ? `, ${firstName}` : ''} — your workspace`
-                  : 'AppScribe · A premium writing workspace'}
-              </p>
-            </div>
-            <h1 className="mt-6 text-[2.9rem] font-bold leading-[1.02] tracking-tight sm:text-6xl xl:text-7xl">
-              <span className="animate-hero-rise hero-delay-1 block text-lime/85">Your thoughts.</span>
-              <span className="animate-hero-rise hero-delay-2 block text-lime drop-shadow-[0_0_32px_rgba(198,241,53,0.4)]">Your words.</span>
-              <span className="animate-hero-rise hero-delay-3 block font-medium text-lime/55">Your space.</span>
-            </h1>
-            <p className="animate-hero-rise hero-delay-3 mt-6 max-w-xl text-base leading-7 text-ink-secondary sm:text-lg sm:leading-8">
-              {authStatus
-                ? 'Your documents, drafts and published pieces — one calm desk. Start something new, or pick up exactly where you left off.'
-                : 'A distraction-free editor, a tidy document library, and a reading experience that feels like a product. Move your cursor — the page lights up where you look.'}
-            </p>
-            <div className="animate-hero-rise hero-delay-4 mt-9 flex flex-wrap gap-3">
-              <Button asChild size="lg" variant="lime" className="px-7">
-                <Link to={authStatus ? '/add-post' : '/signup'}>
-                  <PenLine className="h-4 w-4" />
-                  Start Writing
-                </Link>
-              </Button>
-              <Button
-                size="lg"
-                variant="outline"
-                className="bg-midnight/40 px-7 backdrop-blur"
-                onClick={() => {
-                  const el = document.getElementById('features')
-                  if (!el) return
-                  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-                  el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' })
-                }}
-              >
-                Explore Features <ArrowRight className="h-4 w-4" />
-              </Button>
-            </div>
-            <p className="animate-hero-rise hero-delay-4 mono-label mt-9">React · Appwrite · TinyMCE · Redux</p>
-          </div>
-        </Container>
+        {!authStatus && (
+          <Link
+            to="/signup"
+            className="absolute right-5 top-5 z-[60] hidden rounded-full bg-white px-6 py-2.5 text-sm font-semibold text-gray-900 transition-colors hover:bg-gray-100 md:block"
+          >
+            Sign Up
+          </Link>
+        )}
+
+        {/* Heading */}
+        <div className="pointer-events-none absolute left-0 right-0 top-[14%] z-50 flex flex-col items-center px-5 text-center">
+          <h1 className="leading-[0.95] text-white">
+            <span
+              className="hero-anim hero-reveal font-playfair block text-5xl font-normal italic text-lime sm:text-7xl md:text-8xl"
+              style={{ letterSpacing: '-0.05em', animationDelay: '0.25s' }}
+            >
+              Your thoughts.
+            </span>
+            <span
+              className="hero-anim hero-reveal -mt-1 block text-5xl font-normal text-lime/90 sm:text-7xl md:text-8xl"
+              style={{ letterSpacing: '-0.08em', animationDelay: '0.42s' }}
+            >
+              your words.
+            </span>
+          </h1>
+          <p className="hero-anim hero-fade mt-5 text-sm text-white/75" style={{ animationDelay: '0.6s' }}>
+            {authStatus
+              ? `${greeting()}${firstName ? `, ${firstName}` : ''} — your space is ready.`
+              : 'AppScribe · a premium writing workspace'}
+          </p>
+        </div>
+
+        {/* Bottom-left paragraph */}
+        <div className="hero-anim hero-fade absolute bottom-14 left-10 z-50 hidden max-w-[260px] sm:block md:left-14" style={{ animationDelay: '0.7s' }}>
+          <p className="text-sm leading-relaxed text-white/80">
+            Every draft records a chapter of your thinking, from first spark to
+            final polish, layered across every document you publish.
+          </p>
+        </div>
+
+        {/* Bottom-right block */}
+        <div
+          className="hero-anim hero-fade absolute bottom-10 left-5 right-5 z-50 flex max-w-full flex-col items-start gap-4 sm:bottom-24 sm:left-auto sm:right-10 sm:max-w-[260px] sm:gap-5 md:right-14"
+          style={{ animationDelay: '0.85s' }}
+        >
+          <p className="text-xs leading-relaxed text-white/80 sm:text-sm">
+            Move your cursor to peel back the layers — a distraction-free editor,
+            a tidy library, and your words lit in acid lime.
+          </p>
+          <Link
+            to={authStatus ? '/add-post' : '/signup'}
+            className="rounded-full bg-lime px-7 py-3 text-sm font-medium text-lime-ink transition-all hover:scale-[1.03] hover:bg-lime-hover hover:shadow-lg hover:shadow-lime/30 active:scale-95 active:bg-lime-active"
+          >
+            Start Writing
+          </Link>
+        </div>
       </section>
 
       <Container className="pt-12">
