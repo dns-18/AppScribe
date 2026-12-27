@@ -16,7 +16,7 @@ function Select({
         id={id}
         ref={ref}
         className={cn(
-          'flex h-11 w-full rounded-xl border border-line bg-[#0D1017] px-4 py-3 text-sm text-ink transition-colors hover:border-cobalt/50 focus-visible:outline-none focus-visible:border-cobalt focus-visible:ring-2 focus-visible:ring-cobalt/30 disabled:cursor-not-allowed disabled:opacity-50',
+          'flex h-11 w-full rounded-xl border border-line bg-[#090B0F] px-4 py-3 text-sm text-ink transition-colors hover:border-cobalt/50 focus-visible:outline-none focus-visible:border-cobalt focus-visible:ring-2 focus-visible:ring-cobalt/30 disabled:cursor-not-allowed disabled:opacity-50',
           className
         )}
         >

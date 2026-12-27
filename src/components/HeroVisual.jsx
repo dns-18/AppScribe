@@ -63,7 +63,7 @@ function RevealLayer({ image, cursorX, cursorY }) {
       <div
         ref={revealRef}
         className="pointer-events-none absolute inset-0 z-30 bg-cover bg-center bg-no-repeat"
-        style={{ backgroundImage: `url(${image})` }}
+        style={{ backgroundImage: `url(${image})`, filter: 'hue-rotate(42deg) saturate(0.95) brightness(1.02)' }}
         aria-hidden="true"
       />
     </>
@@ -129,7 +129,7 @@ export default function HeroVisual() {
       {/* Base image */}
       <div
         className="hero-zoom absolute inset-0 z-10 bg-cover bg-center bg-no-repeat"
-        style={{ backgroundImage: `url(${BG_IMAGE_1})` }}
+        style={{ backgroundImage: `url(${BG_IMAGE_1})`, filter: 'hue-rotate(42deg) saturate(0.82) brightness(0.94)' }}
       />
       {/* Reveal image through spotlight mask */}
       <RevealLayer image={BG_IMAGE_2} cursorX={cursorPos.x} cursorY={cursorPos.y} />

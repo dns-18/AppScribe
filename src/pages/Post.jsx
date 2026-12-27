@@ -117,13 +117,13 @@ export default function Post() {
           <div className="mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm text-ink-secondary">
             {formattedDate && (
               <span className="inline-flex items-center gap-1.5">
-                <CalendarDays className="h-4 w-4 text-cobalt-soft" /> {formattedDate}
+                <CalendarDays className="h-4 w-4 text-silver" /> {formattedDate}
               </span>
             )}
             {updatedDate && <span className="text-ink-muted">Updated {updatedDate}</span>}
             {words > 0 && (
               <span className="inline-flex items-center gap-1.5">
-                <Clock className="h-4 w-4 text-cobalt-soft" /> {words.toLocaleString('en-IN')} words
+                <Clock className="h-4 w-4 text-silver" /> {words.toLocaleString('en-IN')} words
               </span>
             )}
           </div>

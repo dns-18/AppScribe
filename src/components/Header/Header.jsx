@@ -63,7 +63,7 @@ function Header() {
           title={collapsed ? item.name : undefined}
           className={`group relative flex w-full items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition-all duration-200 ${
             current
-              ? 'bg-cobalt-surface text-white shadow-[inset_0_0_0_1px_rgba(46,99,231,0.4)]'
+              ? 'bg-lime/10 text-white shadow-[inset_0_0_0_1px_rgba(198,241,53,0.35)]'
               : 'text-ink-secondary hover:bg-surface-elevated hover:text-ink'
           } ${collapsed ? 'justify-center px-0' : ''}`}
         >
@@ -143,8 +143,8 @@ function Header() {
         <div className="mt-auto border-t border-line p-4">
           {authStatus ? (
             <div className={`flex items-center gap-3 ${collapsed ? 'flex-col' : ''}`}>
-              <Avatar className="h-9 w-9 flex-none ring-1 ring-cobalt/50">
-                <AvatarFallback className="bg-cobalt-surface font-mono text-xs font-semibold text-[#9DBEFF]">
+              <Avatar className="h-9 w-9 flex-none ring-1 ring-lime/40">
+                <AvatarFallback className="bg-cobalt-surface font-mono text-xs font-semibold text-[#D5D9DE]">
                   {initials}
                 </AvatarFallback>
               </Avatar>

@@ -59,10 +59,10 @@ export default function RTE({ name, control, label, defaultValue = '' }) {
               toolbar:
                 'undo redo | blocks | bold italic forecolor | alignleft aligncenter alignright alignjustify | bullist numlist outdent indent | link image media table | removeformat | code preview fullscreen | help',
               content_style: [
-                'body { font-family: Geist, Inter, Arial, sans-serif; font-size: 16px; line-height: 1.8; color: #E6EAF2; background: #12151C; padding: 20px 24px; }',
+                'body { font-family: Geist, Inter, Arial, sans-serif; font-size: 16px; line-height: 1.8; color: #F5F7FA; background: #12151C; padding: 20px 24px; }',
                 'h1,h2,h3,h4 { color: #F5F7FA; letter-spacing: -0.02em; line-height: 1.25; }',
-                'a { color: #6EA8FF; }',
-                'code { font-family: "Geist Mono", monospace; background: #101C35; border: 1px solid rgba(37,99,235,0.35); border-radius: 6px; padding: 1px 6px; color: #BCD3FF; }',
+                'a { color: #5B8DEF; }',
+                'code { font-family: "Geist Mono", monospace; background: #101C35; border: 1px solid rgba(37,99,235,0.35); border-radius: 6px; padding: 1px 6px; color: #D5D9DE; }',
                 'blockquote { border-left: 3px solid #2563EB; padding-left: 16px; color: #929BAA; font-style: italic; }',
                 '::selection { background: rgba(37,99,235,0.45); }',
               ].join(' '),

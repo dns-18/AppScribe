@@ -41,7 +41,7 @@ function Signup() {
         eyebrow="Get started"
         title="Create your account"
         subtitle={<>Already have an account?{' '}
-          <Link to="/login" className="font-medium text-cobalt-soft hover:underline hover:underline-offset-4">Sign in</Link>
+          <Link to="/login" className="font-medium text-silver hover:underline hover:underline-offset-4">Sign in</Link>
         </>}
       >
         {error && (

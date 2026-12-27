@@ -67,8 +67,8 @@ a { color: inherit; text-decoration: none; }
 
 ::-webkit-scrollbar { width: 10px; height: 10px; }
 ::-webkit-scrollbar-track { background: var(--midnight); }
-::-webkit-scrollbar-thumb { background: #232936; border-radius: 999px; border: 2px solid var(--midnight); }
-::-webkit-scrollbar-thumb:hover { background: #2f3747; }
+::-webkit-scrollbar-thumb { background: #292F3B; border-radius: 999px; border: 2px solid var(--midnight); }
+::-webkit-scrollbar-thumb:hover { background: #292F3B; }
 
 :focus-visible { outline: 2px solid rgba(37, 99, 235, 0.8); outline-offset: 2px; }
 
@@ -78,7 +78,7 @@ a { color: inherit; text-decoration: none; }
   font-weight: 500;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: var(--cobalt-soft);
+  color: #C6F135;
 }
 .eyebrow-lime { color: var(--lime); }
 .mono-label {
@@ -101,7 +101,7 @@ a { color: inherit; text-decoration: none; }
 }
 .panel-blue {
   @apply rounded-2xl border border-line;
-  background: linear-gradient(165deg, #10182B 0%, #0B101C 55%, #0A0E16 100%);
+  background: linear-gradient(165deg, #171B20 0%, #12151C 55%, #090B0F 100%);
   box-shadow: inset 0 1px 0 rgba(198, 241, 53, 0.14), 0 18px 44px rgba(0, 0, 0, 0.42);
 }
 .glass-panel {
@@ -124,14 +124,14 @@ a { color: inherit; text-decoration: none; }
 .browser-css h1 { font-size: 1.9rem; }
 .browser-css h2 { font-size: 1.5rem; }
 .browser-css h3 { font-size: 1.25rem; }
-.browser-css p, .browser-css li { color: #c3cad6; line-height: 1.85; }
+.browser-css p, .browser-css li { color: #D5D9DE; line-height: 1.85; }
 .browser-css p { margin: 0 0 1.15em; }
 .browser-css ul, .browser-css ol { padding-left: 1.4em; margin: 0 0 1.15em; }
 .browser-css ul { list-style: disc; }
 .browser-css ol { list-style: decimal; }
 .browser-css li { margin-bottom: 0.4em; }
 .browser-css li::marker { color: var(--cobalt-soft); }
-.browser-css a { color: #6ea8ff; text-decoration: none; }
+.browser-css a { color: #5B8DEF; text-decoration: none; }
 .browser-css a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .browser-css blockquote {
   border-left: 3px solid var(--cobalt);
@@ -141,17 +141,17 @@ a { color: inherit; text-decoration: none; }
 .browser-css code {
   font-family: "Geist Mono", ui-monospace, monospace; font-size: 0.875em;
   background: var(--surface-blue); border: 1px solid rgba(37,99,235,0.3);
-  border-radius: 6px; padding: 0.12em 0.4em; color: #bcd3ff;
+  border-radius: 6px; padding: 0.12em 0.4em; color: #D5D9DE;
 }
 .browser-css pre {
-  background: #0c0f16; border: 1px solid var(--line); border-radius: 12px;
+  background: #090B0F; border: 1px solid var(--line); border-radius: 12px;
   padding: 1rem 1.25rem; overflow-x: auto; margin: 1.4em 0;
 }
 .browser-css pre code { background: transparent; border: 0; padding: 0; }
 .browser-css img { border-radius: 14px; border: 1px solid var(--line); max-width: 100%; }
 .browser-css table { width: 100%; border-collapse: collapse; margin: 1.4em 0; }
 .browser-css th, .browser-css td {
-  border: 1px solid var(--line); padding: 0.6em 0.8em; text-align: left; color: #c3cad6;
+  border: 1px solid var(--line); padding: 0.6em 0.8em; text-align: left; color: #D5D9DE;
 }
 .browser-css th { background: var(--surface-elevated); color: var(--text-primary); }
 .browser-css hr { border: 0; border-top: 1px solid var(--line); margin: 2em 0; }
@@ -161,7 +161,7 @@ a { color: inherit; text-decoration: none; }
 .tox .tox-edit-area__iframe { background: var(--surface) !important; }
 .tox .tox-statusbar { border-top: 1px solid var(--line) !important; }
 .tox .tox-tbtn--enabled, .tox .tox-tbtn--enabled:hover {
-  background: rgba(37,99,235,0.25) !important; color: #bcd3ff !important;
+  background: rgba(37,99,235,0.25) !important; color: #D5D9DE !important;
 }
 
 /* Motion */

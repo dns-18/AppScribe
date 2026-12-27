@@ -137,7 +137,7 @@ function AllPosts() {
               return (
                 <div key={stat.label} className="panel flex items-center gap-4 p-4 sm:p-5">
                   <div className="hidden h-10 w-10 flex-none items-center justify-center rounded-xl border border-cobalt/40 bg-cobalt-surface sm:flex">
-                    <Icon className={`h-5 w-5 ${stat.lime ? 'text-lime' : 'text-cobalt-soft'}`} />
+                    <Icon className={`h-5 w-5 ${stat.lime ? 'text-lime' : 'text-silver'}`} />
                   </div>
                   <div>
                     <p className="text-2xl font-bold tracking-tight text-ink">{stat.value}</p>
@@ -179,7 +179,7 @@ function AllPosts() {
                   value={sort}
                   onChange={(event) => setSort(event.target.value)}
                   aria-label="Sort documents"
-                  className="h-11 cursor-pointer appearance-none rounded-xl border border-line bg-[#0D1017] pl-10 pr-8 text-sm text-ink transition-colors hover:border-cobalt/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt/40"
+                  className="h-11 cursor-pointer appearance-none rounded-xl border border-line bg-[#090B0F] pl-10 pr-8 text-sm text-ink transition-colors hover:border-cobalt/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt/40"
                 >
                   {SORTS.map((option) => (
                     <option key={option.id} value={option.id}>{option.label}</option>

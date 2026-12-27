@@ -125,13 +125,13 @@ function Home() {
         <div className="pointer-events-none absolute left-0 right-0 top-[14%] z-50 flex flex-col items-center px-5 text-center">
           <h1 className="leading-[0.95] text-white">
             <span
-              className="hero-anim hero-reveal font-playfair block text-5xl font-normal italic text-lime sm:text-7xl md:text-8xl"
+              className="hero-anim hero-reveal font-playfair block text-5xl font-normal italic text-[#F5F7FA] sm:text-7xl md:text-8xl"
               style={{ letterSpacing: '-0.05em', animationDelay: '0.25s' }}
             >
               Your thoughts.
             </span>
             <span
-              className="hero-anim hero-reveal -mt-1 block text-5xl font-normal text-lime/90 sm:text-7xl md:text-8xl"
+              className="hero-anim hero-reveal -mt-1 block text-5xl font-normal text-lime sm:text-7xl md:text-8xl"
               style={{ letterSpacing: '-0.08em', animationDelay: '0.42s' }}
             >
               your words.
@@ -179,7 +179,7 @@ function Home() {
               <div key={stat.label} className="panel p-5 transition-colors hover:border-cobalt/50">
                 <div className="flex items-center justify-between">
                   <p className="mono-label">{stat.label}</p>
-                  <Icon className={`h-4 w-4 ${stat.lime ? 'text-lime' : 'text-cobalt-soft'}`} />
+                  <Icon className={`h-4 w-4 ${stat.lime ? 'text-lime' : 'text-silver'}`} />
                 </div>
                 {loading
                   ? <Skeleton className="mt-3 h-9 w-16" />
@@ -262,7 +262,7 @@ function Home() {
             return (
               <div key={feature.title} data-reveal className="panel group p-7 transition-all duration-300 hover:-translate-y-1 hover:border-cobalt/60">
                 <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-cobalt/40 bg-cobalt-surface">
-                  <Icon className="h-5 w-5 text-cobalt-soft" />
+                  <Icon className="h-5 w-5 text-silver" />
                 </div>
                 <h3 className="mt-5 text-lg font-semibold tracking-tight text-ink">{feature.title}</h3>
                 <p className="mt-2 text-sm leading-6 text-ink-secondary">{feature.body}</p>
@@ -287,7 +287,7 @@ function Home() {
               <div className="mt-8 space-y-5">
                 {steps.map((step) => (
                   <div key={step.n} className="flex gap-4">
-                    <span className="font-mono text-sm font-semibold text-cobalt-soft">{step.n}</span>
+                    <span className="font-mono text-sm font-semibold text-silver">{step.n}</span>
                     <div>
                       <h3 className="font-semibold text-ink">{step.title}</h3>
                       <p className="mt-1 text-sm leading-6 text-ink-secondary">{step.body}</p>

@@ -199,7 +199,7 @@ export default function PostForm({ post }) {
             <Input
               label="Featured image"
               type="file"
-              className="cursor-pointer file:mr-3 file:rounded-lg file:bg-cobalt-surface file:px-3 file:py-1 file:text-[#9DBEFF]"
+              className="cursor-pointer file:mr-3 file:rounded-lg file:bg-cobalt-surface file:px-3 file:py-1 file:text-[#D5D9DE]"
               accept="image/png, image/jpg, image/jpeg, image/gif"
               {...register("image", { required: !post })}
             />
@@ -221,7 +221,7 @@ export default function PostForm({ post }) {
             </div>
           ) : (
             <div className="mt-4 flex h-[120px] flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-line bg-midnight/50 text-ink-muted">
-              <ImagePlus className="h-5 w-5 text-cobalt-soft" />
+              <ImagePlus className="h-5 w-5 text-silver" />
               <p className="px-4 text-center text-xs leading-5">A wide image (16:10) looks best on cards and the reading page.</p>
             </div>
           )}
@@ -247,7 +247,7 @@ export default function PostForm({ post }) {
         <div className="panel p-5">
           <div className="flex items-center justify-between">
             <p className="mono-label">Ready check</p>
-            <span className="font-mono text-xs text-cobalt-soft">{readyCount}/{checklist.length}</span>
+            <span className="font-mono text-xs text-silver">{readyCount}/{checklist.length}</span>
           </div>
           <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-surface-elevated" aria-hidden="true">
             <div
