@@ -100,9 +100,9 @@ a { color: inherit; text-decoration: none; }
   border-radius: 1rem;
 }
 .panel-blue {
-  background: radial-gradient(420px 220px at 90% 0%, rgba(37,99,235,0.22), transparent 65%), var(--surface-blue);
-  border: 1px solid rgba(37, 99, 235, 0.35);
-  border-radius: 1rem;
+  @apply rounded-2xl border border-line;
+  background: linear-gradient(165deg, #10182B 0%, #0B101C 55%, #0A0E16 100%);
+  box-shadow: inset 0 1px 0 rgba(198, 241, 53, 0.14), 0 18px 44px rgba(0, 0, 0, 0.42);
 }
 .glass-panel {
   background: linear-gradient(180deg, rgba(255,255,255,0.02), transparent 40%), var(--surface);
@@ -112,11 +112,6 @@ a { color: inherit; text-decoration: none; }
 .page-surface { background: var(--surface); border: 1px solid var(--line); }
 .hairline { border-color: var(--line); }
 
-.lime-dot {
-  width: 7px; height: 7px; border-radius: 999px; flex: none;
-  background: var(--lime);
-  box-shadow: 0 0 0 4px rgba(198, 241, 53, 0.14);
-}
 
 
 /* Article body */

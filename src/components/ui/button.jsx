@@ -9,7 +9,7 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-gradient-to-b from-cobalt-soft to-cobalt text-white shadow-cobalt hover:brightness-110",
+        default: "bg-gradient-to-b from-[#3A6FE8] to-[#2456C4] text-white shadow-cobalt ring-1 ring-white/10 hover:brightness-110",
         lime: "bg-lime text-lime-ink font-semibold shadow-[0_10px_36px_rgba(198,241,53,0.22)] hover:bg-lime-hover hover:shadow-[0_12px_44px_rgba(198,241,53,0.32)] active:bg-lime-active",
         destructive: "bg-rose-600 text-white shadow-sm hover:bg-rose-700",
         outline: "border border-line bg-surface text-ink hover:border-cobalt/60 hover:bg-cobalt-surface hover:text-white",

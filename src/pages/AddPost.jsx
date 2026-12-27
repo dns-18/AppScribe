@@ -13,7 +13,6 @@ function AddPost() {
       <Container>
         <div className="mb-9 max-w-2xl">
           <div className="flex items-center gap-2.5">
-            <span className="lime-dot" aria-hidden="true" />
             <p className="eyebrow">New document</p>
           </div>
           <h1 className="mt-4 text-4xl font-bold tracking-tight text-ink sm:text-5xl">Start with a blank page.</h1>

@@ -150,7 +150,7 @@ export default function PostForm({ post }) {
             <span>{words.toLocaleString('en-IN')} words</span>
             <span>≈ {readTime} min read</span>
             <span className="inline-flex items-center gap-2">
-              <span className={isPublished ? 'lime-dot' : 'h-[7px] w-[7px] rounded-full bg-ink-muted'} aria-hidden="true" />
+              <span className={isPublished ? 'h-[7px] w-[7px] rounded-[2px] bg-lime shadow-[0_0_10px_rgba(198,241,53,0.7)]' : 'h-[7px] w-[7px] rounded-[2px] bg-ink-muted'} aria-hidden="true" />
               {isPublished ? 'Will publish live' : 'Saved as draft'}
             </span>
           </div>
