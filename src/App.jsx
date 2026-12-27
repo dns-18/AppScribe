@@ -7,6 +7,7 @@ import { Footer, Header, PageLoader } from './components'
 import { Outlet, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import { useLenis } from './hooks/useLenis'
+import { useGlobalReveal } from './hooks/useGlobalReveal'
 import { Toaster } from './components/ui/sonner'
 import { ScrollTrigger } from './lib/gsap'
 import { scrollToTop } from './lib/lenis'
@@ -17,6 +18,7 @@ function App() {
   const location = useLocation()
 
   useLenis()
+  useGlobalReveal(location.pathname)
 
   useEffect(() => {
     scrollToTop()

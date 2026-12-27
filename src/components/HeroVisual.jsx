@@ -94,15 +94,30 @@ export default function HeroVisual() {
     const onMove = (e) => {
       const rect = wrap.getBoundingClientRect()
       mouse.current = { x: e.clientX - rect.left, y: e.clientY - rect.top }
+      kick()
     }
+    let running = false
     const loop = () => {
       smooth.current.x += (mouse.current.x - smooth.current.x) * 0.1
       smooth.current.y += (mouse.current.y - smooth.current.y) * 0.1
       setCursorPos({ x: smooth.current.x, y: smooth.current.y })
-      rafRef.current = requestAnimationFrame(loop)
+      const dx = Math.abs(mouse.current.x - smooth.current.x)
+      const dy = Math.abs(mouse.current.y - smooth.current.y)
+      if (dx > 0.3 || dy > 0.3) {
+        rafRef.current = requestAnimationFrame(loop)
+      } else {
+        running = false
+        rafRef.current = null
+      }
     }
-    host.addEventListener('mousemove', onMove)
-    rafRef.current = requestAnimationFrame(loop)
+    const kick = () => {
+      if (!running) {
+        running = true
+        rafRef.current = requestAnimationFrame(loop)
+      }
+    }
+    host.addEventListener('mousemove', onMove, { passive: true })
+    kick()
     return () => {
       host.removeEventListener('mousemove', onMove)
       if (rafRef.current) cancelAnimationFrame(rafRef.current)
@@ -110,7 +125,7 @@ export default function HeroVisual() {
   }, [])
 
   return (
-    <div ref={wrapRef} className="absolute inset-0 overflow-hidden bg-black" aria-hidden="true">
+    <div ref={wrapRef} className="pointer-events-none absolute inset-0 overflow-hidden bg-black" aria-hidden="true">
       {/* Base image */}
       <div
         className="hero-zoom absolute inset-0 z-10 bg-cover bg-center bg-no-repeat"

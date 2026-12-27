@@ -10,8 +10,11 @@ export function useLenis() {
     }
 
     const lenis = new Lenis({
-      duration: 1.15,
+      lerp: 0.09,
       smoothWheel: true,
+      wheelMultiplier: 1,
+      touchMultiplier: 1.4,
+      anchors: true,
     })
 
     setLenis(lenis)
