@@ -8,7 +8,7 @@ A React + Vite blog and publishing app with a Tailwind UI and an Appwrite backen
 
 - Email authentication powered by Appwrite (sign up, sign in, sign out)
 - Create, edit, and delete posts, with featured-image uploads to Appwrite storage
-- TinyMCE rich-text editor for post content
+- Self-hosted TinyMCE rich-text editor for post content (no TinyMCE cloud API key required)
 - Public post browsing for everyone, with live search by title or content
 - Dark mode with a theme toggle (system-aware)
 - Lenis smooth scrolling, GSAP scroll-reveal animations, and Motion page transitions
@@ -43,7 +43,6 @@ Fill in the environment variables in `.env`:
 - `VITE_APPWRITE_DATABASE_ID`
 - `VITE_APPWRITE_COLLECTION_ID`
 - `VITE_APPWRITE_BUCKET_ID`
-- `VITE_TINYMCE_API_KEY`
 
 Then start the dev server:
 
