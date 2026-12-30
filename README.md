@@ -59,6 +59,32 @@ npm run dev
 | `npm run preview` | Preview the production build locally |
 | `npm run lint` | Run ESLint over the project |
 
+## Routes
+
+| Route | Page | Access |
+| --- | --- | --- |
+| `/` | Home | Everyone |
+| `/login` | Sign in | Guests |
+| `/signup` | Create account | Guests |
+| `/all-posts` | Browse and search posts | Everyone |
+| `/add-post` | Create a post | Signed in |
+| `/edit-post/:slug` | Edit a post | Signed in |
+| `/post/:slug` | Read a post | Everyone |
+| `*` | Not found | Everyone |
+
+## Project structure
+
+```
+src/
+  pages/       Route-level pages (Home, AllPosts, AddPost, EditPost, Post, ...)
+  components/  Shared components, with shadcn/ui primitives in components/ui
+  appwrite/    Appwrite service layer (auth, database, storage)
+  store/       Redux Toolkit store and auth slice
+  hooks/       Custom React hooks
+  lib/         Small shared utilities
+  conf/        Environment configuration
+```
+
 ## Deployment
 
 AppScribe is deployed on Vercel. The `vercel.json` in the project root contains an SPA rewrite (`/(.*)` → `/index.html`) so deep links and page refreshes on routes like `/login` and `/all-posts` resolve to the app instead of returning a 404.
