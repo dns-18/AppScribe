@@ -7,9 +7,11 @@ const Input = React.forwardRef( function Input({
     label,
     type = "text",
     className = "",
+    id: idProp,
     ...props
 }, ref){
-    const id = useId()
+    const generatedId = useId()
+    const id = idProp || generatedId
     return (
         <div className='w-full'>
             {label && <Label

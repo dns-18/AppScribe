@@ -5,9 +5,11 @@ function Select({
     options,
     label,
     className = "",
+    id: idProp,
     ...props
 }, ref) {
-    const id = useId()
+    const generatedId = useId()
+    const id = idProp || generatedId
   return (
     <div className='w-full'>
         {label && <label htmlFor={id} className='mb-2 inline-block pl-1 text-sm font-medium text-ink'>{label}</label>}
