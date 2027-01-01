@@ -156,9 +156,11 @@ function AllPosts() {
               <div className="relative flex-1">
                 <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-muted" />
                 <Input
-                  type="text"
+                  type="search"
+                  autoComplete="off"
                   value={query}
                   onChange={(event) => setQuery(event.target.value)}
+                  onKeyDown={(event) => { if (event.key === 'Escape' && query) setQuery('') }}
                   placeholder="Search documents by title or keyword…"
                   className="pl-11"
                   aria-label="Search documents"
